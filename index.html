@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CORS Demo – Bucket A</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(to bottom, #ffffff, #f5f7fa);
+            color: #1a1a1a;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 620px;
+
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+
+            text-align: center;
+
+            background: linear-gradient(135deg, #ffffff, #f7f7ff);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-top: 1rem;
+            color: #4b5563;
+        }
+
+        pre {
+            background: #f0f0f3;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            overflow-x: auto;
+            color: #374151;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        .loading {
+            opacity: 0.7;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+<div class="card">
+    <h1>CORS Demo – Bucket A</h1>
+    <p>
+        Ця сторінка знаходиться в <strong>Bucket A</strong> і робить
+        <strong>Cross-Origin Fetch</strong> до іншої HTML-сторінки, розміщеної в <strong>Bucket B</strong>.
+    </p>
+
+    <p class="loading">Завантаження сторінки з іншого бакета…</p>
+
+    <pre id="output"></pre>
+</div>
+
+<script>
+    async function loadPage() {
+        const output = document.getElementById("output");
+        try {
+            const res = await fetch("https://fwd-cc-cors-demo-cross-origin.s3.eu-central-1.amazonaws.com/page.html");
+
+            const text = await res.text();
+            output.innerHTML = text;
+        } catch (err) {
+            output.textContent = "Помилка: " + err;
+        }
+    }
+
+    loadPage();
+</script>
+
+</body>
+</html>
